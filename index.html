@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 업무 자동화 강의 | 6주 만에 AI로 내 업무를 자동화하기</title>
+  <meta name="description" content="코딩 몰라도 괜찮아요. 6주 만에 AI로 내 업무를 자동화합니다. 실제 동작하는 랜딩페이지와 AI 에이전트를 만드세요.">
+  <meta property="og:title" content="AI 업무 자동화 강의 | 6주 완성">
+  <meta property="og:description" content="코딩 비전공자도 6주 만에 AI 에이전트로 업무를 자동화하는 실전 강의">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES
+    ============================================================ */
+    :root {
+      --bg-base:       #07071a;
+      --bg-surface:    #0d0d24;
+      --bg-card:       rgba(255,255,255,0.04);
+      --border:        rgba(255,255,255,0.08);
+      --border-active: rgba(139,92,246,0.45);
+
+      --purple:        #7c3aed;
+      --purple-lite:   #a855f7;
+      --blue:          #3b82f6;
+      --blue-lite:     #60a5fa;
+      --green:         #10b981;
+      --red:           #ef4444;
+
+      --grad-primary:  linear-gradient(135deg,#7c3aed 0%,#3b82f6 100%);
+      --grad-text:     linear-gradient(135deg,#a855f7 0%,#60a5fa 100%);
+      --grad-glow:     linear-gradient(135deg,rgba(124,58,237,.25),rgba(59,130,246,.25));
+
+      --text-hi:       #f1f5f9;
+      --text-md:       #94a3b8;
+      --text-lo:       #64748b;
+
+      --font:          -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+
+      --r-sm:  8px;
+      --r-md:  16px;
+      --r-lg:  24px;
+      --r-xl:  32px;
+
+      --ease:  all .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ============================================================
+       RESET + BASE
+    ============================================================ */
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;font-size:16px}
+    body{font-family:var(--font);background:var(--bg-base);color:var(--text-hi);line-height:1.6;overflow-x:hidden}
+    img{max-width:100%;display:block}
+    button{font-family:inherit}
+
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+    .container{max-width:1160px;margin:0 auto;padding:0 24px}
+
+    .grad-text{
+      background:var(--grad-text);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+
+    .section-pill{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--purple-lite);
+      background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.22);
+      padding:5px 14px;border-radius:100px;margin-bottom:18px;
+    }
+
+    .section-title{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;line-height:1.2;margin-bottom:14px}
+    .section-desc{font-size:1.05rem;color:var(--text-md);max-width:580px}
+    .center{text-align:center}.center .section-desc{margin:0 auto}
+
+    /* glass card */
+    .card{
+      background:var(--bg-card);border:1px solid var(--border);
+      border-radius:var(--r-lg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      transition:var(--ease);
+    }
+    .card:hover{border-color:var(--border-active);transform:translateY(-4px);box-shadow:0 0 40px rgba(124,58,237,.18),0 12px 40px rgba(0,0,0,.45)}
+
+    /* buttons */
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:13px 26px;border-radius:var(--r-sm);font-size:.95rem;font-weight:600;
+      cursor:pointer;border:none;text-decoration:none;transition:var(--ease);
+      min-height:48px;white-space:nowrap;
+    }
+    .btn-primary{background:var(--grad-primary);color:#fff;box-shadow:0 4px 22px rgba(124,58,237,.42)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(124,58,237,.65)}
+    .btn-outline{background:transparent;color:var(--text-hi);border:1px solid var(--border)}
+    .btn-outline:hover{border-color:var(--purple-lite);background:rgba(124,58,237,.08)}
+    .btn-sm{padding:10px 18px;font-size:.85rem}
+
+    /* glow pulse on CTA */
+    .btn-glow{animation:glowPulse 2.8s ease-in-out infinite}
+    @keyframes glowPulse{
+      0%,100%{box-shadow:0 4px 22px rgba(124,58,237,.42)}
+      50%{box-shadow:0 4px 52px rgba(124,58,237,.9),0 0 90px rgba(59,130,246,.3)}
+    }
+
+    /* scroll reveal */
+    .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.in{opacity:1;transform:translateY(0)}
+    .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+    /* bg orb */
+    .orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+
+    /* grid bg overlay */
+    body::before{
+      content:'';position:fixed;inset:0;
+      background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+      background-size:60px 60px;pointer-events:none;z-index:0;
+    }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    header{
+      position:fixed;top:0;left:0;right:0;z-index:200;
+      background:rgba(7,7,26,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);transition:var(--ease);
+    }
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:1rem;font-weight:700;color:var(--text-hi)}
+    .logo-icon{width:32px;height:32px;background:var(--grad-primary);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+    .nav-list{display:flex;align-items:center;gap:28px;list-style:none}
+    .nav-list a{text-decoration:none;color:var(--text-md);font-size:.88rem;font-weight:500;transition:var(--ease)}
+    .nav-list a:hover{color:var(--text-hi)}
+
+    .nav-right{display:flex;align-items:center;gap:12px}
+
+    /* hamburger */
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;min-width:48px;min-height:48px;align-items:center;justify-content:center}
+    .hamburger span{display:block;width:22px;height:2px;background:var(--text-hi);border-radius:2px;transition:var(--ease)}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hamburger.open span:nth-child(2){opacity:0}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+    /* mobile drawer */
+    .mob-menu{
+      display:none;position:fixed;top:64px;left:0;right:0;
+      background:rgba(7,7,26,.97);backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+      flex-direction:column;gap:4px;padding:20px 24px 24px;z-index:199;
+    }
+    .mob-menu.open{display:flex}
+    .mob-menu a{text-decoration:none;color:var(--text-md);font-size:1rem;font-weight:500;padding:12px 0;border-bottom:1px solid var(--border)}
+    .mob-menu a:last-of-type{border-bottom:none}
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero{
+      position:relative;min-height:100vh;display:flex;align-items:center;
+      overflow:hidden;padding-top:64px;
+    }
+    .hero-orb1{width:640px;height:640px;background:radial-gradient(circle,rgba(124,58,237,.14) 0%,transparent 70%);top:-120px;right:-180px}
+    .hero-orb2{width:440px;height:440px;background:radial-gradient(circle,rgba(59,130,246,.1) 0%,transparent 70%);bottom:60px;left:-120px}
+
+    .hero-inner{position:relative;z-index:1;text-align:center;padding:88px 0 72px}
+
+    .live-badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.28);
+      border-radius:100px;padding:7px 16px;font-size:.82rem;color:var(--purple-lite);
+      margin-bottom:28px;
+    }
+    .live-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:blink 1.4s ease-in-out infinite}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+    .hero-h1{font-size:clamp(2.2rem,5.5vw,4.6rem);font-weight:900;line-height:1.13;letter-spacing:-.02em;margin-bottom:22px}
+    .hero-sub{font-size:clamp(1rem,2vw,1.25rem);color:var(--text-md);max-width:600px;margin:0 auto 36px;line-height:1.75}
+    .hero-sub strong{color:var(--text-hi)}
+
+    .hero-cta-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:42px}
+
+    .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-bottom:56px}
+    .badge{padding:5px 13px;border-radius:100px;font-size:.77rem}
+    .badge-dim{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text-md)}
+    .badge-hi{background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.28);color:var(--purple-lite)}
+
+    .hero-stats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap}
+    .stat-num{font-size:2rem;font-weight:800;background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .stat-label{font-size:.82rem;color:var(--text-lo);margin-top:3px}
+
+    /* ============================================================
+       PAIN
+    ============================================================ */
+    #pain{padding:100px 0;position:relative}
+
+    .pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:44px}
+    .pain-card{padding:28px}
+    .pain-em{font-size:1.9rem;margin-bottom:14px}
+    .pain-card h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+    .pain-card p{font-size:.875rem;color:var(--text-md);line-height:1.65}
+
+    /* ============================================================
+       TARGET
+    ============================================================ */
+    #target{padding:100px 0;background:linear-gradient(180deg,transparent,rgba(124,58,237,.04) 50%,transparent)}
+
+    .target-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:44px}
+    .target-card{padding:26px;display:flex;gap:16px;align-items:flex-start}
+    .t-icon{width:48px;height:48px;min-width:48px;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.25rem}
+    .target-card h3{font-size:.95rem;font-weight:700;margin-bottom:5px}
+    .target-card p{font-size:.83rem;color:var(--text-md)}
+
+    /* ============================================================
+       BENEFITS
+    ============================================================ */
+    #benefits{padding:100px 0}
+
+    .benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:44px}
+    .benefit-card{padding:30px;position:relative;overflow:hidden}
+    .benefit-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad-primary);opacity:0;transition:var(--ease)}
+    .benefit-card:hover::before{opacity:1}
+    .ben-num{font-size:.68rem;font-weight:700;letter-spacing:.1em;color:var(--purple-lite);margin-bottom:12px}
+    .ben-icon{font-size:1.9rem;margin-bottom:12px}
+    .benefit-card h3{font-size:.98rem;font-weight:700;margin-bottom:7px}
+    .benefit-card p{font-size:.855rem;color:var(--text-md)}
+
+    /* ============================================================
+       CURRICULUM
+    ============================================================ */
+    #curriculum{padding:100px 0;background:linear-gradient(180deg,transparent,rgba(59,130,246,.04) 50%,transparent)}
+
+    .curr-list{margin-top:52px;display:flex;flex-direction:column;gap:10px}
+
+    .wk{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;transition:var(--ease)}
+    .wk:hover{border-color:var(--border-active)}
+    .wk.open{border-color:rgba(124,58,237,.4);background:rgba(124,58,237,.04)}
+
+    .wk-head{display:flex;align-items:center;padding:18px 22px;cursor:pointer;gap:14px;user-select:none}
+    .wk-num{width:40px;height:40px;min-width:40px;background:var(--grad-primary);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;color:#fff}
+    .wk-meta{flex:1}
+    .wk-label{font-size:.7rem;color:var(--purple-lite);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+    .wk-title{font-size:.97rem;font-weight:600;color:var(--text-hi)}
+    .wk-chevron{width:22px;height:22px;display:flex;align-items:center;justify-content:center;color:var(--text-lo);transition:var(--ease)}
+    .wk.open .wk-chevron{transform:rotate(180deg);color:var(--purple-lite)}
+
+    .wk-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
+    .wk-body.show{max-height:360px}
+    .wk-inner{padding:0 22px 22px 76px}
+    .wk-inner p{font-size:.875rem;color:var(--text-md);line-height:1.7;margin-bottom:14px}
+    .tags{display:flex;flex-wrap:wrap;gap:7px}
+    .tag{background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2);color:var(--purple-lite);padding:3px 11px;border-radius:100px;font-size:.72rem}
+
+    /* ============================================================
+       FEATURES
+    ============================================================ */
+    #features{padding:100px 0}
+
+    .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:52px}
+    .feat-card{padding:38px 30px;position:relative;overflow:hidden}
+    .feat-card::after{content:'';position:absolute;bottom:0;right:0;width:140px;height:140px;background:var(--grad-glow);border-radius:50%;filter:blur(48px);opacity:0;transition:var(--ease)}
+    .feat-card:hover::after{opacity:1}
+    .feat-ico{font-size:2.6rem;margin-bottom:18px;display:block}
+    .feat-card h3{font-size:1.2rem;font-weight:700;margin-bottom:10px}
+    .feat-card p{font-size:.9rem;color:var(--text-md);line-height:1.72}
+    .feat-hi{background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700}
+
+    /* ============================================================
+       REVIEWS
+    ============================================================ */
+    #reviews{padding:100px 0;background:linear-gradient(180deg,transparent,rgba(124,58,237,.04) 50%,transparent)}
+
+    .rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:44px}
+    .rev-card{padding:26px}
+    .stars{color:#f59e0b;font-size:.88rem;letter-spacing:2px;margin-bottom:13px}
+    .rev-text{font-size:.9rem;color:var(--text-md);line-height:1.72;margin-bottom:18px}
+    .reviewer{display:flex;align-items:center;gap:12px}
+    .av{width:40px;height:40px;border-radius:50%;background:var(--grad-primary);display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:700;color:#fff;flex-shrink:0}
+    .rev-name{font-size:.88rem;font-weight:600}
+    .rev-role{font-size:.78rem;color:var(--text-lo)}
+
+    /* ============================================================
+       INSTRUCTOR
+    ============================================================ */
+    #instructor{padding:100px 0}
+
+    .inst-card{padding:44px;display:flex;gap:36px;align-items:flex-start;flex-wrap:wrap}
+    .inst-av{width:110px;height:110px;border-radius:50%;background:var(--grad-primary);display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:800;color:#fff;border:3px solid rgba(124,58,237,.3);flex-shrink:0}
+    .inst-name{font-size:1.5rem;font-weight:800;margin-bottom:4px}
+    .inst-role{color:var(--purple-lite);font-size:.875rem;font-weight:600;margin-bottom:14px}
+    .inst-bio{font-size:.9rem;color:var(--text-md);line-height:1.75;max-width:580px}
+    .inst-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .inst-tag{background:rgba(255,255,255,.05);border:1px solid var(--border);padding:4px 12px;border-radius:100px;font-size:.78rem;color:var(--text-md)}
+
+    /* ============================================================
+       FAQ
+    ============================================================ */
+    #faq{padding:100px 0;background:linear-gradient(180deg,transparent,rgba(59,130,246,.04) 50%,transparent)}
+
+    .faq-list{margin-top:44px;max-width:780px;margin-left:auto;margin-right:auto;display:flex;flex-direction:column;gap:10px}
+    .faq-item{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;transition:var(--ease)}
+    .faq-item:hover{border-color:var(--border-active)}
+    .faq-item.open{border-color:rgba(124,58,237,.4)}
+
+    .faq-q{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;cursor:pointer;gap:14px}
+    .faq-q h3{font-size:.93rem;font-weight:600;color:var(--text-hi)}
+    .faq-icon{width:26px;height:26px;min-width:26px;background:rgba(124,58,237,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--purple-lite);font-size:1.1rem;transition:var(--ease);font-weight:300}
+    .faq-item.open .faq-icon{transform:rotate(45deg);background:rgba(124,58,237,.22)}
+
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
+    .faq-a.show{max-height:260px}
+    .faq-a p{padding:0 22px 18px;font-size:.875rem;color:var(--text-md);line-height:1.72}
+
+    /* ============================================================
+       FINAL CTA
+    ============================================================ */
+    #cta{padding:120px 0;position:relative;overflow:hidden;text-align:center}
+    .cta-glow{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(124,58,237,.14) 0%,transparent 70%);pointer-events:none}
+
+    .urgent-badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.28);
+      color:#f87171;padding:7px 15px;border-radius:100px;font-size:.78rem;font-weight:700;
+      margin-bottom:28px;
+    }
+    .pulse{width:8px;height:8px;background:var(--red);border-radius:50%;animation:blink .95s ease-in-out infinite}
+
+    .cta-h2{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:900;line-height:1.18;margin-bottom:18px}
+    .cta-sub{font-size:1.05rem;color:var(--text-md);max-width:460px;margin:0 auto 32px}
+
+    .price-row{display:inline-flex;align-items:baseline;gap:14px;margin-bottom:32px;flex-wrap:wrap;justify-content:center}
+    .price-orig{font-size:1.1rem;color:var(--text-lo);text-decoration:line-through}
+    .price-cur{font-size:2.4rem;font-weight:900;background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .price-disc{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.28);color:#f87171;padding:4px 10px;border-radius:6px;font-size:.78rem;font-weight:700}
+
+    .cta-checks{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:36px}
+    .chk{display:flex;align-items:center;gap:7px;font-size:.875rem;color:var(--text-md)}
+    .chk svg{color:var(--green);flex-shrink:0}
+
+    .cta-note{margin-top:14px;font-size:.82rem;color:var(--text-lo)}
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer{border-top:1px solid var(--border);padding:48px 0 28px}
+
+    .foot-wrap{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:36px}
+    .foot-brand p{font-size:.82rem;color:var(--text-lo);margin-top:10px;max-width:280px;line-height:1.6}
+
+    .foot-col h4{font-size:.82rem;font-weight:700;color:var(--text-md);margin-bottom:13px;text-transform:uppercase;letter-spacing:.06em}
+    .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+    .foot-col a{text-decoration:none;color:var(--text-lo);font-size:.83rem;transition:var(--ease)}
+    .foot-col a:hover{color:var(--text-hi)}
+
+    .foot-bottom{border-top:1px solid var(--border);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+    .foot-bottom p{font-size:.77rem;color:var(--text-lo)}
+
+    .socials{display:flex;gap:10px}
+    .soc{width:34px;height:34px;border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--text-lo);text-decoration:none;transition:var(--ease)}
+    .soc:hover{border-color:var(--purple-lite);color:var(--purple-lite)}
+
+    /* ============================================================
+       MODAL
+    ============================================================ */
+    .overlay{
+      position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);
+      z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;
+      opacity:0;pointer-events:none;transition:opacity .3s ease;
+    }
+    .overlay.show{opacity:1;pointer-events:all}
+
+    .modal{
+      background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-xl);
+      padding:38px;max-width:460px;width:100%;position:relative;
+      transform:scale(.9) translateY(18px);transition:transform .3s cubic-bezier(.4,0,.2,1);
+    }
+    .overlay.show .modal{transform:scale(1) translateY(0)}
+
+    .modal-close{
+      position:absolute;top:14px;right:14px;width:30px;height:30px;
+      border:1px solid var(--border);border-radius:7px;background:none;color:var(--text-lo);
+      cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+      transition:var(--ease);
+    }
+    .modal-close:hover{border-color:var(--purple-lite);color:var(--text-hi)}
+
+    .modal h2{font-size:1.45rem;margin-bottom:6px}
+    .modal-sub{font-size:.875rem;color:var(--text-md);margin-bottom:24px}
+
+    .fg{margin-bottom:14px}
+    .fg label{display:block;font-size:.82rem;font-weight:600;margin-bottom:5px;color:var(--text-md)}
+    .fg input,.fg select{
+      width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:var(--r-sm);
+      padding:11px 15px;color:var(--text-hi);font-size:.93rem;outline:none;transition:var(--ease);min-height:48px;font-family:inherit;
+    }
+    .fg input:focus,.fg select:focus{border-color:var(--purple-lite);background:rgba(124,58,237,.05)}
+    .fg select option{background:var(--bg-surface)}
+
+    .modal-note{font-size:.77rem;color:var(--text-lo);text-align:center;margin-top:10px}
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media(max-width:768px){
+      .nav-list{display:none}
+      .nav-right .btn:not(.btn-sm){display:none}
+      .hamburger{display:flex}
+      .hero-h1{font-size:2.1rem}
+      .hero-cta-row{flex-direction:column}
+      .hero-stats{gap:28px}
+      .inst-card{flex-direction:column;text-align:center;padding:28px}
+      .inst-tags{justify-content:center}
+      .wk-inner{padding:0 18px 18px}
+      .foot-wrap{flex-direction:column;gap:28px}
+      .foot-bottom{flex-direction:column;text-align:center}
+      .cta-checks{flex-direction:column;align-items:center;gap:10px}
+    }
+    @media(max-width:480px){
+      .container{padding:0 16px}
+      #pain,#target,#benefits,#curriculum,#features,#reviews,#instructor,#faq{padding:72px 0}
+      #cta{padding:80px 0}
+      .section-title{font-size:1.75rem}
+      .modal{padding:24px 20px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================================================================
+     HEADER
+================================================================ -->
+<header id="hdr">
+  <div class="container">
+    <nav class="nav-wrap" aria-label="메인 네비게이션">
+      <a href="#hero" class="logo" aria-label="AI 자동화 클래스 홈">
+        <div class="logo-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        AI 자동화 클래스
+      </a>
+
+      <ul class="nav-list" role="list">
+        <li><a href="#curriculum">커리큘럼</a></li>
+        <li><a href="#features">강의 특징</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="btn btn-primary btn-sm" onclick="openModal()" aria-label="수강 신청">수강 신청하기</button>
+        <button class="hamburger" id="hmb" aria-label="메뉴 열기/닫기" aria-expanded="false" onclick="toggleNav()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<nav class="mob-menu" id="mobMenu" aria-label="모바일 메뉴">
+  <a href="#curriculum" onclick="closeNav()">커리큘럼</a>
+  <a href="#features"   onclick="closeNav()">강의 특징</a>
+  <a href="#instructor" onclick="closeNav()">강사 소개</a>
+  <a href="#faq"        onclick="closeNav()">FAQ</a>
+  <button class="btn btn-primary" style="margin-top:8px" onclick="openModal();closeNav()">수강 신청하기</button>
+</nav>
+
+
+<!-- ================================================================
+     HERO
+================================================================ -->
+<section id="hero" aria-label="히어로">
+  <div class="orb hero-orb1" aria-hidden="true"></div>
+  <div class="orb hero-orb2" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-inner">
+
+      <div class="live-badge reveal">
+        <span class="live-dot" aria-hidden="true"></span>
+        2026 실전 AI 자동화 강의 · 6주 완성
+      </div>
+
+      <h1 class="hero-h1 reveal d1">
+        코딩 몰라도 괜찮아요.<br>
+        <span class="grad-text">6주 만에 AI로</span><br>
+        내 업무를 자동화합니다.
+      </h1>
+
+      <p class="hero-sub reveal d2">
+        아이디어만 있던 사람이 <strong>실제 동작하는 랜딩페이지</strong>와<br>
+        <strong>AI 에이전트(= 내 대신 일해주는 AI 비서)</strong>를 만드는 사람이 됩니다.
+      </p>
+
+      <div class="hero-cta-row reveal d3">
+        <button class="btn btn-primary btn-glow" style="font-size:1.05rem;padding:15px 34px" onclick="openModal()" aria-label="지금 수강 신청하기">
+          지금 수강 신청하기
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <a href="#curriculum" class="btn btn-outline">커리큘럼 보기</a>
+      </div>
+
+      <div class="badges reveal d3">
+        <span class="badge badge-hi"># 코딩 불필요</span>
+        <span class="badge badge-hi"># 6주 완성</span>
+        <span class="badge badge-dim"># 바이브 코딩</span>
+        <span class="badge badge-dim"># Claude Code</span>
+        <span class="badge badge-dim"># AI 에이전트</span>
+        <span class="badge badge-dim"># 업무 자동화</span>
+        <span class="badge badge-dim"># 랜딩페이지 제작</span>
+      </div>
+
+      <div class="hero-stats reveal d4">
+        <div class="hero-stat">
+          <div class="stat-num">700명+</div>
+          <div class="stat-label">누적 수강생</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-num">4.7이상</div>
+          <div class="stat-label">수강생 만족도</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-num">6주</div>
+          <div class="stat-label">완성 기간</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">실습 포함</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     PAIN SECTION
+================================================================ -->
+<section id="pain" aria-labelledby="pain-ttl">
+  <div class="container">
+    <div class="center">
+      <span class="section-pill reveal">공감 체크</span>
+      <h2 class="section-title reveal" id="pain-ttl">이런 고민 있으셨나요?</h2>
+      <p class="section-desc reveal">많은 분들이 같은 벽 앞에서 멈춰 있습니다. 혼자 해결하려 하지 않아도 됩니다.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="card pain-card reveal d1">
+        <div class="pain-em" aria-hidden="true">😮‍💨</div>
+        <h3>"매일 똑같은 일 반복하기 지쳐요"</h3>
+        <p>보고서 정리, 데이터 취합, 이메일 초안… 반복 업무에 소중한 시간을 다 쏟고 계신 건 아닌가요?</p>
+      </div>
+      <div class="card pain-card reveal d2">
+        <div class="pain-em" aria-hidden="true">😰</div>
+        <h3>"코딩 배우려 했는데 또 포기했어요"</h3>
+        <p>유튜브·책 모두 사봤지만 첫 주를 못 넘기셨죠? 코딩 문법보다 '만들고 싶은 것'에 집중하면 달라집니다.</p>
+      </div>
+      <div class="card pain-card reveal d3">
+        <div class="pain-em" aria-hidden="true">🤯</div>
+        <h3>"AI 도구가 너무 많아 어디서 시작할지 모르겠어요"</h3>
+        <p>ChatGPT, Claude, Cursor, n8n… 뭐부터 써야 할지 감조차 안 잡히셨죠?</p>
+      </div>
+      <div class="card pain-card reveal d4">
+        <div class="pain-em" aria-hidden="true">💸</div>
+        <h3>"외주 맡기면 비싸고, 혼자 하면 막막해요"</h3>
+        <p>랜딩페이지 하나에 수백만원. 하지만 AI와 함께라면 내가 직접 만들 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     TARGET SECTION
+================================================================ -->
+<section id="target" aria-labelledby="target-ttl">
+  <div class="container">
+    <div class="center">
+      <span class="section-pill reveal">수강 대상</span>
+      <h2 class="section-title reveal" id="target-ttl">이런 분께 <span class="grad-text">딱 맞습니다</span></h2>
+      <p class="section-desc reveal">전공 무관, 경력 무관. 단 하나의 조건 — 변하고 싶다는 의지만 있으면 됩니다.</p>
+    </div>
+    <div class="target-grid">
+      <div class="card target-card reveal d1">
+        <div class="t-icon" aria-hidden="true">💼</div>
+        <div>
+          <h3>코딩 비전공 직장인</h3>
+          <p>기획·마케팅·디자인·영업 어떤 직군이든 AI 자동화의 혜택을 누릴 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="card target-card reveal d2">
+        <div class="t-icon" aria-hidden="true">🚀</div>
+        <div>
+          <h3>1인 창업가 · 프리랜서</h3>
+          <p>혼자서도 팀처럼 일하고 싶은 분. AI가 든든한 팀원이 되어 줍니다.</p>
+        </div>
+      </div>
+      <div class="card target-card reveal d3">
+        <div class="t-icon" aria-hidden="true">🎨</div>
+        <div>
+          <h3>기획자 · 디자이너</h3>
+          <p>아이디어는 있는데 구현이 막막했던 분. 이제 직접 프로토타입을 만드세요.</p>
+        </div>
+      </div>
+      <div class="card target-card reveal d4">
+        <div class="t-icon" aria-hidden="true">🔄</div>
+        <div>
+          <h3>코딩을 포기한 경험이 있는 분</h3>
+          <p>이번엔 다릅니다. 코드를 외우는 게 아니라 AI에게 말하는 법을 배웁니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     BENEFITS SECTION
+================================================================ -->
+<section id="benefits" aria-labelledby="ben-ttl">
+  <div class="container">
+    <div class="center">
+      <span class="section-pill reveal">수강 후 기대효과</span>
+      <h2 class="section-title reveal" id="ben-ttl">6주 후, <span class="grad-text">달라지는 것들</span></h2>
+      <p class="section-desc reveal">강의가 끝날 때 여러분 손에는 실제로 동작하는 결과물이 있습니다.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="card benefit-card reveal d1">
+        <div class="ben-num">01</div>
+        <div class="ben-icon" aria-hidden="true">🌐</div>
+        <h3>실제 동작하는 웹페이지 보유</h3>
+        <p>코딩 없이 AI와 함께 만든 랜딩페이지를 인터넷에 직접 배포합니다. 내 포트폴리오가 됩니다.</p>
+      </div>
+      <div class="card benefit-card reveal d2">
+        <div class="ben-num">02</div>
+        <div class="ben-icon" aria-hidden="true">🤖</div>
+        <h3>나만의 AI 에이전트 완성</h3>
+        <p>내 업무를 학습한 AI 비서. 반복 작업을 알아서 처리합니다.</p>
+      </div>
+      <div class="card benefit-card reveal d3">
+        <div class="ben-num">03</div>
+        <div class="ben-icon" aria-hidden="true">⚡</div>
+        <h3>업무 자동화 프로젝트 1개 이상</h3>
+        <p>수료 후 즉시 적용 가능한 자동화 미니 프로젝트 완성본을 가져갑니다.</p>
+      </div>
+      <div class="card benefit-card reveal d4">
+        <div class="ben-num">04</div>
+        <div class="ben-icon" aria-hidden="true">🧠</div>
+        <h3>AI 툴 선택·조합 능력</h3>
+        <p>어떤 도구를 언제 써야 하는지 판단하는 안목. 업무 생산성이 눈에 띄게 달라집니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     CURRICULUM SECTION
+================================================================ -->
+<section id="curriculum" aria-labelledby="curr-ttl">
+  <div class="container">
+    <div class="center">
+      <span class="section-pill reveal">주차별 커리큘럼</span>
+      <h2 class="section-title reveal" id="curr-ttl">6주, <span class="grad-text">단계별 로드맵</span></h2>
+      <p class="section-desc reveal">매 주차마다 실습으로 완성됩니다. 이론만 듣는 강의가 아닙니다.</p>
+    </div>
+
+    <div class="curr-list">
+
+      <div class="wk reveal" id="wk1">
+        <div class="wk-head" onclick="toggleWk('wk1')" role="button" tabindex="0" aria-expanded="false" aria-controls="wk1-b">
+          <div class="wk-num">01</div>
+          <div class="wk-meta">
+            <div class="wk-label">1주차 · 기초 다지기</div>
+            <div class="wk-title">바이브 코딩 핵심 원리와 실습</div>
+          </div>
+          <div class="wk-chevron" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="wk-body" id="wk1-b">
+          <div class="wk-inner">
+            <p>AI와 대화하듯 원하는 것을 만드는 "바이브 코딩"의 핵심 원리를 배웁니다. 코드를 외우는 것이 아니라 <strong>AI에게 정확히 말하는 법</strong>을 익힙니다.</p>
+            <div class="tags">
+              <span class="tag">바이브 코딩 개념</span>
+              <span class="tag">AI 협업 방식</span>
+              <span class="tag">프롬프트 기초</span>
+              <span class="tag">첫 실습 프로젝트</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wk reveal d1" id="wk2">
+        <div class="wk-head" onclick="toggleWk('wk2')" role="button" tabindex="0" aria-expanded="false" aria-controls="wk2-b">
+          <div class="wk-num">02</div>
+          <div class="wk-meta">
+            <div class="wk-label">2주차 · 핵심 도구</div>
+            <div class="wk-title">Claude Code로 AI 작업 시작하기</div>
+          </div>
+          <div class="wk-chevron" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="wk-body" id="wk2-b">
+          <div class="wk-inner">
+            <p>현재 가장 강력한 AI 코딩 도구 'Claude Code'를 직접 사용합니다. 설치부터 첫 프로젝트까지 — <strong>내가 원하는 것을 AI에게 시키는 실전 경험</strong>을 쌓습니다.</p>
+            <div class="tags">
+              <span class="tag">Claude Code 설치·설정</span>
+              <span class="tag">AI 실시간 협업</span>
+              <span class="tag">첫 자동화 실습</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wk reveal d2" id="wk3">
+        <div class="wk-head" onclick="toggleWk('wk3')" role="button" tabindex="0" aria-expanded="false" aria-controls="wk3-b">
+          <div class="wk-num">03</div>
+          <div class="wk-meta">
+            <div class="wk-label">3주차 · 첫 결과물</div>
+            <div class="wk-title">직접 만드는 강의 홍보 랜딩페이지</div>
+          </div>
+          <div class="wk-chevron" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="wk-body" id="wk3-b">
+          <div class="wk-inner">
+            <p>지금 보고 계신 이 페이지처럼 — <strong>실제 인터넷에 공개되는 나만의 랜딩페이지</strong>를 AI와 함께 만들어 배포합니다. 3주차가 끝나면 나만의 URL이 생깁니다.</p>
+            <div class="tags">
+              <span class="tag">랜딩페이지 기획</span>
+              <span class="tag">AI와 HTML·CSS 제작</span>
+              <span class="tag">무료 배포 실습</span>
+              <span class="tag">첫 완성 결과물</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wk reveal d3" id="wk4">
+        <div class="wk-head" onclick="toggleWk('wk4')" role="button" tabindex="0" aria-expanded="false" aria-controls="wk4-b">
+          <div class="wk-num">04</div>
+          <div class="wk-meta">
+            <div class="wk-label">4주차 · AI 비서 만들기</div>
+            <div class="wk-title">나만의 AI 에이전트 만들기</div>
+          </div>
+          <div class="wk-chevron" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="wk-body" id="wk4-b">
+          <div class="wk-inner">
+            <p>AI 에이전트 = 내 대신 일해주는 AI 비서. 보고서 요약, 일정 정리, 데이터 분류 등 — <strong>내 업무에 맞춘 나만의 AI 비서를 직접 설계하고 완성</strong>합니다.</p>
+            <div class="tags">
+              <span class="tag">AI 에이전트 개념</span>
+              <span class="tag">업무 흐름 설계</span>
+              <span class="tag">나만의 AI 비서 완성</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wk reveal d4" id="wk5">
+        <div class="wk-head" onclick="toggleWk('wk5')" role="button" tabindex="0" aria-expanded="false" aria-controls="wk5-b">
+          <div class="wk-num">05</div>
+          <div class="wk-meta">
+            <div class="wk-label">5주차 · 자동화 확장</div>
+            <div class="wk-title">더 많은 일을 AI에게 맡기는 실전 도구 활용</div>
+          </div>
+          <div class="wk-chevron" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="wk-body" id="wk5-b">
+          <div class="wk-inner">
+            <p>웹에서 정보를 자동으로 수집하거나, 서비스를 연결해 업무를 자동화하는 고급 도구를 실전 예제로 다룹니다. <strong>OpenClaw(웹 자동 탐색 도구)·헤르메스(업무 자동화 연결 도구)</strong>를 직접 사용합니다.</p>
+            <div class="tags">
+              <span class="tag">웹 자동 탐색 (OpenClaw)</span>
+              <span class="tag">업무 자동화 연결 (헤르메스)</span>
+              <span class="tag">실전 자동화 시나리오</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wk reveal d4" id="wk6">
+        <div class="wk-head" onclick="toggleWk('wk6')" role="button" tabindex="0" aria-expanded="false" aria-controls="wk6-b">
+          <div class="wk-num">06</div>
+          <div class="wk-meta">
+            <div class="wk-label">6주차 · 최종 프로젝트</div>
+            <div class="wk-title">실무를 자동화하는 나만의 최종 프로젝트</div>
+          </div>
+          <div class="wk-chevron" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="wk-body" id="wk6-b">
+          <div class="wk-inner">
+            <p>6주간 배운 모든 것을 합쳐 <strong>실제 내 업무에 적용하는 자동화 프로젝트</strong>를 완성합니다. 수료 후 바로 업무에 쓸 수 있는 나만의 도구로 마무리됩니다.</p>
+            <div class="tags">
+              <span class="tag">개인 맞춤 프로젝트</span>
+              <span class="tag">전체 자동화 흐름 완성</span>
+              <span class="tag">수료 발표·피드백</span>
+              <span class="tag">포트폴리오 완성</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     FEATURES SECTION
+================================================================ -->
+<section id="features" aria-labelledby="feat-ttl">
+  <div class="container">
+    <div class="center">
+      <span class="section-pill reveal">강의 차별점</span>
+      <h2 class="section-title reveal" id="feat-ttl">왜 이 강의인가요?</h2>
+      <p class="section-desc reveal">수많은 AI 강의 중 이 강의가 다른 이유, 세 가지입니다.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="card feat-card reveal d1">
+        <span class="feat-ico" aria-hidden="true">🛠️</span>
+        <h3><span class="feat-hi">실습 중심</span> 강의</h3>
+        <p>이론 강의가 아닙니다. 매 주차 실제로 뭔가를 만들고 완성합니다. 듣는 것이 아니라 <strong>직접 만들면서</strong> 배웁니다. 손이 기억하는 학습이 진짜입니다.</p>
+      </div>
+      <div class="card feat-card reveal d2">
+        <span class="feat-ico" aria-hidden="true">🏆</span>
+        <h3><span class="feat-hi">결과물 중심</span> 커리큘럼</h3>
+        <p>수료 후 손에 남는 것이 있어야 합니다. 랜딩페이지, AI 에이전트, 자동화 프로젝트 — <strong>3가지 실제 결과물</strong>을 들고 강의를 마칩니다.</p>
+      </div>
+      <div class="card feat-card reveal d3">
+        <span class="feat-ico" aria-hidden="true">⚡</span>
+        <h3><span class="feat-hi">자동화 중심</span> 설계</h3>
+        <p>배움으로 끝나지 않습니다. 배운 걸 실제 업무에 붙여서 <strong>매일의 반복 업무를 줄이는 것</strong>이 이 강의의 최종 목표입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     REVIEWS SECTION
+================================================================ -->
+<section id="reviews" aria-labelledby="rev-ttl">
+  <div class="container">
+    <div class="center">
+      <span class="section-pill reveal">수강 후기</span>
+      <h2 class="section-title reveal" id="rev-ttl">먼저 경험한 분들의 이야기</h2>
+    </div>
+    <div class="rev-grid">
+      <div class="card rev-card reveal d1">
+        <div class="stars" aria-label="별점 5점">★★★★★</div>
+        <p class="rev-text">"코딩은 꿈도 못 꿨는데, 6주 만에 제 홈페이지가 생겼어요. AI랑 대화하듯 만들었는데 진짜 인터넷에 올라가 있는 걸 보고 소름돋았습니다. 강의 이전과 이후가 확실히 다릅니다."</p>
+        <div class="reviewer">
+          <div class="av" aria-hidden="true">김</div>
+          <div>
+            <div class="rev-name">김○○님</div>
+            <div class="rev-role">마케팅 기획자 · 4년차</div>
+          </div>
+        </div>
+      </div>
+      <div class="card rev-card reveal d2">
+        <div class="stars" aria-label="별점 5점">★★★★★</div>
+        <p class="rev-text">"매일 2시간씩 하던 데이터 정리 업무를 AI 에이전트가 대신 해줍니다. 그 시간에 더 중요한 일을 하게 됐어요. 이 강의 안 들었으면 몰랐을 세계입니다."</p>
+        <div class="reviewer">
+          <div class="av" aria-hidden="true">이</div>
+          <div>
+            <div class="rev-name">이○○님</div>
+            <div class="rev-role">스타트업 운영자 · 1인 창업가</div>
+          </div>
+        </div>
+      </div>
+      <div class="card rev-card reveal d3">
+        <div class="stars" aria-label="별점 5점">★★★★★</div>
+        <p class="rev-text">"코딩 3번 시도하다 다 포기했는데 이 강의는 달랐습니다. 코드를 외우는 게 아니라 AI한테 원하는 걸 말하는 법을 배우니까 진입장벽이 없었어요."</p>
+        <div class="reviewer">
+          <div class="av" aria-hidden="true">박</div>
+          <div>
+            <div class="rev-name">박○○님</div>
+            <div class="rev-role">UX 디자이너 · 프리랜서</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     INSTRUCTOR SECTION
+================================================================ -->
+<section id="instructor" aria-labelledby="inst-ttl">
+  <div class="container">
+    <div class="center" style="margin-bottom:44px">
+      <span class="section-pill reveal">강사 소개</span>
+      <h2 class="section-title reveal" id="inst-ttl">누가 가르치나요?</h2>
+    </div>
+    <div class="card inst-card reveal">
+      <div class="inst-av" aria-label="강사 프로필">[강]</div>
+      <div>
+        <div class="inst-name">[강사명]</div>
+        <div class="inst-role">AI 자동화 전문가 · 바이브 코딩 강사</div>
+        <p class="inst-bio">
+          [강사 소개 플레이스홀더] 비전공자 출신으로 직접 AI 도구를 활용해 업무를 자동화한 경험을 바탕으로 강의를 설계했습니다.
+          코딩을 몰라도 AI와 함께라면 무엇이든 만들 수 있다는 것을 직접 증명해온 강사입니다.
+          지금까지 [N]명 이상의 수강생이 이 강의를 통해 첫 번째 AI 결과물을 완성했습니다.
+        </p>
+        <div class="inst-tags">
+          <span class="inst-tag">바이브 코딩</span>
+          <span class="inst-tag">Claude Code</span>
+          <span class="inst-tag">업무 자동화</span>
+          <span class="inst-tag">AI 에이전트</span>
+          <span class="inst-tag">비전공자 교육</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     FAQ SECTION
+================================================================ -->
+<section id="faq" aria-labelledby="faq-ttl">
+  <div class="container">
+    <div class="center">
+      <span class="section-pill reveal">자주 묻는 질문</span>
+      <h2 class="section-title reveal" id="faq-ttl">궁금한 점이 있으신가요?</h2>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item reveal" id="fq1">
+        <div class="faq-q" onclick="toggleFaq('fq1')" role="button" tabindex="0" aria-expanded="false" aria-controls="fq1-a">
+          <h3>정말 코딩 지식이 하나도 없어도 괜찮나요?</h3>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-a" id="fq1-a">
+          <p>네, 완전히 괜찮습니다. 이 강의는 코딩 문법을 가르치는 강의가 아닙니다. AI에게 원하는 것을 정확히 말하는 법을 배우는 강의입니다. 컴퓨터를 켜고 키보드를 칠 수 있다면 충분합니다. 실제로 수강생 대부분이 코딩 경험이 전혀 없는 분들입니다.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal d1" id="fq2">
+        <div class="faq-q" onclick="toggleFaq('fq2')" role="button" tabindex="0" aria-expanded="false" aria-controls="fq2-a">
+          <h3>강의 수강에 필요한 준비물은 무엇인가요?</h3>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-a" id="fq2-a">
+          <p>인터넷이 연결된 노트북(Windows/Mac 모두 가능)만 있으면 됩니다. 별도 구매 소프트웨어나 유료 도구는 없으며, 강의에서 사용하는 도구는 대부분 무료이거나 강의 내에서 안내해드리는 방법으로 사용합니다.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal d2" id="fq3">
+        <div class="faq-q" onclick="toggleFaq('fq3')" role="button" tabindex="0" aria-expanded="false" aria-controls="fq3-a">
+          <h3>수강 기간 동안 몇 시간을 투자해야 하나요?</h3>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-a" id="fq3-a">
+          <p>주당 평균 3~5시간이면 충분합니다. 강의 영상 시청 + 실습을 합친 기준입니다. 모든 강의는 녹화로 제공되어, 직장인도 퇴근 후나 주말에 자신의 페이스에 맞게 수강하실 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal d3" id="fq4">
+        <div class="faq-q" onclick="toggleFaq('fq4')" role="button" tabindex="0" aria-expanded="false" aria-controls="fq4-a">
+          <h3>수강 기간이 끝나도 강의를 볼 수 있나요?</h3>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-a" id="fq4-a">
+          <p>네, 수강 기간 종료 후에도 [재생 기간 플레이스홀더] 동안 강의를 다시 볼 수 있습니다. 6주가 지나도 복습이 가능하니 천천히 따라오셔도 됩니다.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal d4" id="fq5">
+        <div class="faq-q" onclick="toggleFaq('fq5')" role="button" tabindex="0" aria-expanded="false" aria-controls="fq5-a">
+          <h3>환불 정책은 어떻게 되나요?</h3>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-a" id="fq5-a">
+          <p>[환불 정책 플레이스홀더] 수강 시작 후 7일 이내, 전체 강의의 20% 미만 수강 시 전액 환불이 가능합니다. 자세한 환불 정책은 수강 신청 전 안내 페이지를 확인해주세요.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal d4" id="fq6">
+        <div class="faq-q" onclick="toggleFaq('fq6')" role="button" tabindex="0" aria-expanded="false" aria-controls="fq6-a">
+          <h3>강의 중 모르는 게 생기면 어떻게 하나요?</h3>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </div>
+        <div class="faq-a" id="fq6-a">
+          <p>강의 내 커뮤니티(오픈채팅 또는 슬랙)를 통해 질문하실 수 있습니다. 강사 및 운영팀이 평일 기준 24시간 내 답변을 드립니다. 또한 주 1회 Q&A 세션이 진행됩니다.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     FINAL CTA SECTION
+================================================================ -->
+<section id="cta" aria-labelledby="cta-ttl">
+  <div class="cta-glow" aria-hidden="true"></div>
+  <div class="container" style="position:relative;z-index:1">
+
+    <div class="urgent-badge reveal">
+      <span class="pulse" aria-hidden="true"></span>
+      마감 임박 · 조기 신청 혜택 진행 중
+    </div>
+
+    <h2 class="section-title cta-h2 reveal" id="cta-ttl">
+      지금 신청하고<br>
+      <span class="grad-text">[조기 신청 혜택]</span> 받기
+    </h2>
+
+    <p class="cta-sub reveal">
+      망설이는 사이에 자리가 마감됩니다.<br>지금이 AI 시대에 올라탈 가장 빠른 방법입니다.
+    </p>
+
+    <div class="price-row reveal">
+      <span class="price-orig">[정가]</span>
+      <span class="price-cur">[수강료]</span>
+      <span class="price-disc">얼리버드 [N]% 할인</span>
+    </div>
+
+    <div class="cta-checks reveal">
+      <div class="chk">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        코딩 지식 불필요
+      </div>
+      <div class="chk">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        6주 완성 커리큘럼
+      </div>
+      <div class="chk">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        실전 결과물 3개 완성
+      </div>
+      <div class="chk">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        평생 커뮤니티 제공
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-glow reveal" style="font-size:1.1rem;padding:16px 46px" onclick="openModal()">
+      지금 수강 신청하기
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+
+    <p class="cta-note reveal">[모집 기간 플레이스홀더] · 선착순 [N]명 마감</p>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer aria-label="사이트 푸터">
+  <div class="container">
+    <div class="foot-wrap">
+      <div class="foot-brand">
+        <a href="#hero" class="logo" aria-label="AI 자동화 클래스 홈">
+          <div class="logo-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          AI 자동화 클래스
+        </a>
+        <p>코딩 없이, AI와 함께. 6주 만에 업무 자동화를 시작합니다.</p>
+      </div>
+
+      <div class="foot-col">
+        <h4>강의 안내</h4>
+        <ul>
+          <li><a href="#curriculum">커리큘럼</a></li>
+          <li><a href="#features">강의 특징</a></li>
+          <li><a href="#instructor">강사 소개</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>문의하기</h4>
+        <ul>
+          <li><a href="mailto:[이메일 플레이스홀더]">이메일 문의</a></li>
+          <li><a href="#" aria-label="카카오 채널">카카오 채널</a></li>
+          <li><a href="#" aria-label="인스타그램">인스타그램</a></li>
+          <li><a href="#" aria-label="유튜브">유튜브</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <p>© 2026 AI 자동화 클래스. All rights reserved. | [사업자 정보 플레이스홀더]</p>
+      <div class="socials">
+        <a href="#" class="soc" aria-label="인스타그램">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="soc" aria-label="유튜브">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+        </a>
+        <a href="#" class="soc" aria-label="카카오채널">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.74 1.613 5.154 4.065 6.657L5.13 20.5a.3.3 0 0 0 .432.33l4.104-2.72A11.59 11.59 0 0 0 12 18.6c5.523 0 10-3.477 10-7.8S17.523 3 12 3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ================================================================
+     MODAL
+================================================================ -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-ttl" onclick="onOverlayClick(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="닫기">✕</button>
+    <h2 id="modal-ttl">수강 신청하기 🚀</h2>
+    <p class="modal-sub">아래 정보를 남겨주시면 담당자가 빠르게 연락드립니다.</p>
+
+    <form id="regForm" onsubmit="handleSubmit(event)" novalidate>
+      <div class="fg">
+        <label for="f-name">이름 *</label>
+        <input type="text" id="f-name" name="name" placeholder="홍길동" required aria-required="true" autocomplete="name">
+      </div>
+      <div class="fg">
+        <label for="f-email">이메일 *</label>
+        <input type="email" id="f-email" name="email" placeholder="email@example.com" required aria-required="true" autocomplete="email">
+      </div>
+      <div class="fg">
+        <label for="f-phone">연락처</label>
+        <input type="tel" id="f-phone" name="phone" placeholder="010-0000-0000" autocomplete="tel">
+      </div>
+      <div class="fg">
+        <label for="f-job">직업 / 직군</label>
+        <select id="f-job" name="job">
+          <option value="">선택해주세요</option>
+          <option value="marketer">마케터 / 기획자</option>
+          <option value="designer">디자이너</option>
+          <option value="developer">개발자</option>
+          <option value="founder">창업가 / 프리랜서</option>
+          <option value="office">일반 직장인</option>
+          <option value="other">기타</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;margin-top:6px;font-size:.97rem">
+        신청 완료하기
+      </button>
+    </form>
+    <p class="modal-note">✅ 개인정보는 수강 신청 안내 외 다른 용도로 사용되지 않습니다.</p>
+  </div>
+</div>
+
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+  /* --- NAV MOBILE --- */
+  function toggleNav(){
+    const m=document.getElementById('mobMenu');
+    const b=document.getElementById('hmb');
+    const open=m.classList.toggle('open');
+    b.classList.toggle('open',open);
+    b.setAttribute('aria-expanded',open);
+    document.body.style.overflow=open?'hidden':'';
+  }
+  function closeNav(){
+    document.getElementById('mobMenu').classList.remove('open');
+    const b=document.getElementById('hmb');
+    b.classList.remove('open');
+    b.setAttribute('aria-expanded','false');
+    document.body.style.overflow='';
+  }
+
+  /* --- MODAL --- */
+  function openModal(){
+    document.getElementById('overlay').classList.add('show');
+    document.body.style.overflow='hidden';
+    setTimeout(()=>document.getElementById('f-name').focus(),320);
+  }
+  function closeModal(){
+    document.getElementById('overlay').classList.remove('show');
+    document.body.style.overflow='';
+  }
+  function onOverlayClick(e){if(e.target===document.getElementById('overlay'))closeModal()}
+
+  function handleSubmit(e){
+    e.preventDefault();
+    const name=document.getElementById('f-name').value.trim();
+    const email=document.getElementById('f-email').value.trim();
+    if(!name||!email){alert('이름과 이메일은 필수 입력 항목입니다.');return}
+    const btn=document.getElementById('submitBtn');
+    btn.textContent='신청 완료! 곧 연락드릴게요 ✅';
+    btn.disabled=true;
+    btn.style.background='linear-gradient(135deg,#10b981,#059669)';
+    setTimeout(()=>{
+      closeModal();
+      btn.textContent='신청 완료하기';
+      btn.disabled=false;
+      btn.style.background='';
+      document.getElementById('regForm').reset();
+    },2600);
+  }
+
+  /* --- CURRICULUM ACCORDION --- */
+  function toggleWk(id){
+    const el=document.getElementById(id);
+    const body=document.getElementById(id+'-b');
+    const hd=el.querySelector('.wk-head');
+    const wasOpen=el.classList.contains('open');
+    // close all
+    document.querySelectorAll('.wk').forEach(w=>{
+      w.classList.remove('open');
+      w.querySelector('.wk-body').classList.remove('show');
+      w.querySelector('.wk-head').setAttribute('aria-expanded','false');
+    });
+    if(!wasOpen){
+      el.classList.add('open');
+      body.classList.add('show');
+      hd.setAttribute('aria-expanded','true');
+    }
+  }
+
+  /* --- FAQ ACCORDION --- */
+  function toggleFaq(id){
+    const el=document.getElementById(id);
+    const ans=document.getElementById(id+'-a');
+    const q=el.querySelector('.faq-q');
+    const wasOpen=el.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f=>{
+      f.classList.remove('open');
+      f.querySelector('.faq-a').classList.remove('show');
+      f.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    });
+    if(!wasOpen){
+      el.classList.add('open');
+      ans.classList.add('show');
+      q.setAttribute('aria-expanded','true');
+    }
+  }
+
+  /* --- KEYBOARD NAV for accordion buttons --- */
+  document.querySelectorAll('.wk-head,.faq-q').forEach(el=>{
+    el.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}
+    });
+  });
+
+  /* --- SCROLL REVEAL --- */
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}
+    });
+  },{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* --- SMOOTH SCROLL --- */
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const t=document.querySelector(a.getAttribute('href'));
+      if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+scrollY-68,behavior:'smooth'})}
+    });
+  });
+
+  /* --- HEADER SHADOW ON SCROLL --- */
+  const hdr=document.getElementById('hdr');
+  window.addEventListener('scroll',()=>{
+    hdr.style.boxShadow=scrollY>10?'0 4px 30px rgba(0,0,0,.5)':'none';
+  },{passive:true});
+
+  /* --- ESC closes modal/menu --- */
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){closeModal();closeNav()}
+  });
+</script>
+</body>
+</html>
